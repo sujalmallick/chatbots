@@ -1,8 +1,9 @@
 import google.generativeai as genai
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
-genai.configure(
-  api_key="AIzaSyCyBedw0epelObmCblGjCwtUTUKF8Xf_3Q"  #api quota excedded
-  )
+genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
 
 model = genai.GenerativeModel(model_name="gemini-1.5-flash")
 
